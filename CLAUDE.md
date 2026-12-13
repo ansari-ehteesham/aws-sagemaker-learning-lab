@@ -20,8 +20,9 @@ The user is a beginner at Amazon SageMaker learning hands-on on a personal AWS a
 
 ## Current state (milestone 1)
 - Region: us-east-1. Model: `Qwen/Qwen2.5-0.5B-Instruct` via the Hugging Face PyTorch inference CPU container, `HF_TASK=text-generation`.
-- Done in the console: IAM role `SageMakerLearningRole`, SageMaker model `qwen25-05b-chat`.
-- Next: endpoint config `qwen25-05b-config` (ml.m5.xlarge, 1 instance), then endpoint `qwen25-05b-endpoint`, then logs, then a local chat app. Full steps: `docs/milestone1-guide.md`.
+- NOTHING has been created in AWS yet (as of 13 Dec 2026). The user has done no console steps. Do not assume any role, model or endpoint exists; ask before assuming.
+- Planned names: role `SageMakerLearningRole`, model `qwen25-05b-chat`, config `qwen25-05b-config` (ml.m5.xlarge, 1 instance), endpoint `qwen25-05b-endpoint`.
+- Step-by-step console walkthrough from zero, including cleanup: `docs/milestone1-console-walkthrough.md`. Extra detail (logs, invoke permissions): `docs/milestone1-guide.md`.
 - First coding task: build the local chat app from `docs/specs/chat-app-spec.md`.
 
 ## Account and cost constraints
@@ -33,7 +34,7 @@ The user is a beginner at Amazon SageMaker learning hands-on on a personal AWS a
 
 ## Conventions
 - Windows 11, PowerShell. Give PowerShell commands, not bash. Paths use backslashes in prose, forward slashes in code.
-- Python in a venv: `python -m venv .venv` then `.\.venv\Scripts\Activate.ps1`. Keep `requirements.txt` with pinned or minimum versions, and state the SageMaker SDK / boto3 versions each piece of code needs in its README or docstring.
+- Python is managed with `uv` (not plain pip/venv): each app has a `pyproject.toml` with minimum versions and a committed `uv.lock`; use `uv sync` and `uv run`. State the SageMaker SDK / boto3 versions each piece of code needs in its README or docstring.
 - Use the SageMaker Python SDK and Hugging Face / vLLM containers for deployment code; boto3 `sagemaker-runtime` for invoking endpoints.
 - Layout: `docs/` (guides, specs), `apps/` (runnable apps, e.g. `apps/chat/`), `notebooks/` or `scripts/` for later milestones, `screenshots/` for portfolio images.
 - Small, focused commits with clear messages. Update the README milestone table when a milestone moves.

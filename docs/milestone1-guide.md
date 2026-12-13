@@ -3,9 +3,8 @@
 Region: us-east-1. Model: Qwen/Qwen2.5-0.5B-Instruct. Instance: ml.m5.xlarge (CPU).
 Status legend: (verified) = seen in AWS/HF docs or your screenshots. (unverified) = expected, not tested by me.
 
-## Done so far
-1. IAM role `SageMakerLearningRole` (SageMaker execution role, AmazonSageMakerFullAccess).
-2. Model `qwen25-05b-chat` (HF CPU inference container + env HF_MODEL_ID, HF_TASK).
+## Start here
+Nothing exists in AWS yet. Do steps A to D of `milestone1-console-walkthrough.md` first (budget alert, IAM role `SageMakerLearningRole`, model `qwen25-05b-chat`). This guide then covers the endpoint, logs, access and cleanup in more detail.
 
 ## Step 3: Endpoint configuration (costs nothing yet)
 Console: SageMaker AI > Inference > Endpoint configurations > Create.
