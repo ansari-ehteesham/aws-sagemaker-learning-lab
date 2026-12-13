@@ -8,7 +8,7 @@ My hands-on journey learning Amazon SageMaker on a personal AWS account: deploy 
 
 | # | Milestone | Status |
 |---|-----------|--------|
-| 1 | Deploy a pre-trained model (Qwen2.5-0.5B-Instruct on a CPU endpoint) and chat with it from my laptop | In progress |
+| 1 | Deploy a pre-trained model (Qwen2.5-0.5B-Instruct on a CPU endpoint) and chat with it from my laptop | Done: [write-up](docs/milestone1-deploy-qwen-on-sagemaker.md) |
 | 2 | Deploy a GPU model | Planned |
 | 3 | Run a training job | Planned |
 | 4 | Fine-tune a small model (LoRA/PEFT) | Planned |
@@ -16,12 +16,13 @@ My hands-on journey learning Amazon SageMaker on a personal AWS account: deploy 
 
 ## What's in this repo
 
-- `docs/` : step-by-step guides and specs written as I learn (start with `docs/milestone1-guide.md`).
-- [`apps/chat/`](apps/chat/README.md) : a small local chat UI that calls my SageMaker endpoint (built and tested with mocks; not yet run against a live endpoint).
+- `docs/` : step-by-step guides and specs written as I learn. Start with the [Milestone 1 write-up](docs/milestone1-deploy-qwen-on-sagemaker.md).
+- [`apps/chat/`](apps/chat/README.md) : a small local chat UI that calls my SageMaker endpoint, tested against a live endpoint.
+
 ## What I learned (updated as I go)
 
 - A SageMaker Model says what to run; an endpoint configuration says where and how big; the endpoint is the running service.
-- Endpoints are not public URLs: every call is signed with AWS credentials, so I use a least-privilege IAM user that can only invoke one endpoint.
+- Endpoints are not public URLs: every call is signed with AWS credentials, so only an identity allowed to call `sagemaker:InvokeEndpoint` can use it (best practice: a least-privilege IAM user for that one endpoint).
 - LLM endpoints are stateless; the client resends the conversation history each time.
 
 ## Run it yourself

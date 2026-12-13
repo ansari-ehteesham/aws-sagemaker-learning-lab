@@ -59,3 +59,7 @@ desktop.ini
 
 # Claude Code local settings (personal)
 .claude/settings.local.json
+
+
+# extra folders
+screenshots
