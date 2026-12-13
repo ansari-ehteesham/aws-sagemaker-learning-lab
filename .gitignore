@@ -1,0 +1,58 @@
+# Secrets and credentials (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials
+config.local
+.aws/
+aws_credentials*
+secrets*
+*.secret
+token*.txt
+
+# Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Model weights and big artifacts
+*.safetensors
+*.bin
+*.gguf
+*.pt
+*.pth
+*.ckpt
+*.onnx
+model.tar.gz
+*.tar.gz
+models/
+checkpoints/
+outputs/
+out.json
+
+# Data
+data/raw/
+*.parquet
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Claude Code local settings (personal)
+.claude/settings.local.json
