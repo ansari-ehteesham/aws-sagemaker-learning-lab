@@ -17,7 +17,7 @@ My hands-on journey learning Amazon SageMaker on a personal AWS account: deploy 
 ## What's in this repo
 
 - `docs/` : step-by-step guides and specs written as I learn (start with `docs/milestone1-guide.md`).
-- `apps/chat/` : a small local chat UI that calls my SageMaker endpoint (coming in milestone 1).
+- [`apps/chat/`](apps/chat/README.md) : a small local chat UI that calls my SageMaker endpoint (built and tested with mocks; not yet run against a live endpoint).
 - `screenshots/` : console, CloudWatch logs and latency graphs.
 
 ## What I learned (updated as I go)
@@ -28,7 +28,7 @@ My hands-on journey learning Amazon SageMaker on a personal AWS account: deploy 
 
 ## Run it yourself
 
-Prerequisites: Python 3.10+, an AWS account, AWS CLI v2. Setup instructions will appear in `apps/chat/README.md` once the app is built.
+Prerequisites: [uv](https://docs.astral.sh/uv/), an AWS account, AWS CLI v2. Setup steps are in [`apps/chat/README.md`](apps/chat/README.md), including a mock mode that needs no AWS account.
 
 Never commit credentials. Configure a named profile locally with `aws configure --profile sm-chat`.
 

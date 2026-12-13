@@ -25,6 +25,9 @@ __pycache__/
 build/
 dist/
 
+# Gradio runtime folder
+.gradio/
+
 # Notebooks
 .ipynb_checkpoints/
 
