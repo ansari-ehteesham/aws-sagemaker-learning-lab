@@ -3,10 +3,6 @@
 A small web chat UI that runs on your laptop and talks to a SageMaker real-time endpoint.
 Built from [the spec](../../docs/specs/chat-app-spec.md).
 
-![Chat app in mock mode](../../screenshots/chat-app-mock.png)
-
-*Screenshot is from mock mode: the replies are fake and no model was called.*
-
 ## Requirements
 
 - [uv](https://docs.astral.sh/uv/), which installs Python 3.10+ and the packages for you
