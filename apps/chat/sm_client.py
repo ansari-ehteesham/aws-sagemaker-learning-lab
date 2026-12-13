@@ -32,7 +32,7 @@ class Settings:
     """Everything configurable, read from environment variables (never hard-coded)."""
 
     endpoint_name: str = "qwen25-05b-endpoint"
-    aws_profile: str = "sm-chat"
+    aws_profile: str | None = None  # None = boto3's default credential chain
     aws_region: str = "us-east-1"
     max_new_tokens: int = 256
     temperature: float = 0.7
@@ -44,7 +44,7 @@ class Settings:
         env = os.environ if env is None else env
         return cls(
             endpoint_name=env.get("ENDPOINT_NAME") or cls.endpoint_name,
-            aws_profile=env.get("AWS_PROFILE") or cls.aws_profile,
+            aws_profile=env.get("AWS_PROFILE") or None,
             aws_region=env.get("AWS_REGION") or cls.aws_region,
             max_new_tokens=int(env.get("MAX_NEW_TOKENS") or cls.max_new_tokens),
             temperature=float(env.get("TEMPERATURE") or cls.temperature),
@@ -74,7 +74,7 @@ def build_payload(messages: list[dict], settings: Settings) -> dict:
         parameters["do_sample"] = False
 
     if settings.use_chat_messages:
-        # Untested path (see the milestone 1 guide): the container formats the chat itself.
+        # Untested path: the container formats the chat itself.
         return {"inputs": messages, "parameters": parameters}
 
     parameters["return_full_text"] = False
@@ -152,16 +152,17 @@ def describe_error(error: Exception, settings: Settings) -> str:
     """Turn an AWS exception into a short message that says what to do next.
 
     Raw AWS error text is deliberately left out: it can contain the account ID,
-    which should not end up in a portfolio screenshot.
+    which should not be shown or shared by accident.
     """
     name = settings.endpoint_name
+    profile = settings.aws_profile or "default"
     if isinstance(error, ProfileNotFound):
         return (
-            f"AWS profile `{settings.aws_profile}` does not exist on this machine. "
-            f"Create it with `aws configure --profile {settings.aws_profile}`."
+            f"AWS profile `{profile}` does not exist on this machine. "
+            f"Create it with `aws configure --profile {profile}`."
         )
     if isinstance(error, NoCredentialsError):
-        return f"No credentials found for AWS profile `{settings.aws_profile}`."
+        return f"No credentials found for AWS profile `{profile}`. Run `aws configure --profile {profile}`."
     if isinstance(error, ReadTimeoutError):
         return "The endpoint took too long to answer. CPU generation is slow: try a lower `MAX_NEW_TOKENS`."
     if isinstance(error, (EndpointConnectionError, ConnectTimeoutError)):

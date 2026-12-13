@@ -25,17 +25,31 @@ Open http://127.0.0.1:7860. Press `Ctrl+C` in the terminal to stop.
 > A running endpoint bills by the hour. Check the `ml.m5.xlarge` price on the
 > [SageMaker pricing page](https://aws.amazon.com/sagemaker-ai/pricing/) first.
 
-1. Create the endpoint and the invoke-only IAM user: parts A to G of the
-   [console walkthrough](../../docs/milestone1-console-walkthrough.md).
-2. Configure the profile yourself: `aws configure --profile sm-chat`.
-3. Run the app:
+1. Create the endpoint: section 2 of the
+   [milestone 1 write-up](../../docs/milestone1-deploy-qwen-on-sagemaker.md).
+2. Run the app. It uses your `default` AWS profile unless `AWS_PROFILE` is set:
 
 ```powershell
-Remove-Item Env:MOCK_MODE -ErrorAction SilentlyContinue
+Remove-Item Env:MOCK_MODE, Env:AWS_PROFILE -ErrorAction SilentlyContinue
 uv run chat_app.py
 ```
 
-4. **When you finish, delete the endpoint** (SageMaker AI > Endpoints > Delete). Stopping
+   Safer: create an IAM user with only the policy below, save its key with
+   `aws configure --profile sm-chat`, then set `$env:AWS_PROFILE = "sm-chat"` before running.
+   A leaked key for it can only chat with this one endpoint.
+
+   ```json
+   {
+     "Version": "2012-10-17",
+     "Statement": [{
+       "Effect": "Allow",
+       "Action": "sagemaker:InvokeEndpoint",
+       "Resource": "arn:aws:sagemaker:us-east-1:<YOUR_ACCOUNT_ID>:endpoint/qwen25-05b-endpoint"
+     }]
+   }
+   ```
+
+3. **When you finish, delete the endpoint** (SageMaker AI > Endpoints > Delete). Stopping
    this app does not stop the billing.
 
 ## Settings
@@ -58,7 +72,7 @@ The tests mock `boto3`, so they need no AWS account.
 - `chat_app.py` is the Gradio UI. The endpoint is stateless, so every turn resends the whole
   conversation. Latency lines and error messages are removed before resending.
 
-## Not yet verified
+## Verification
 
-The app has not been run against a live endpoint. The request and response shapes follow the
-spec and are tested only with mocks. `USE_CHAT_MESSAGES=1` is also untested.
+The default ChatML request has been run against a live endpoint. `USE_CHAT_MESSAGES=1` is
+still untested.

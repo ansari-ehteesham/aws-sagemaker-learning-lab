@@ -13,7 +13,7 @@ A small web chat UI on the user's laptop that talks to the SageMaker real-time e
 | Var | Default | Meaning |
 |-----|---------|---------|
 | `ENDPOINT_NAME` | `qwen25-05b-endpoint` | SageMaker endpoint to call |
-| `AWS_PROFILE` | `sm-chat` | Named profile (least-privilege `sagemaker:InvokeEndpoint` only) |
+| `AWS_PROFILE` | unset (default profile) | Named profile. Recommended: `sm-chat` with least-privilege `sagemaker:InvokeEndpoint` only |
 | `AWS_REGION` | `us-east-1` | Region |
 | `MAX_NEW_TOKENS` | `256` | Generation cap |
 | `TEMPERATURE` | `0.7` | Sampling temperature |
@@ -38,7 +38,7 @@ apps/chat/
   tests/test_sm_client.py   # pytest; mock boto3, no AWS needed
   requirements.txt
   .env.example
-  README.md          # how to run on Windows PowerShell, with screenshot placeholder
+  README.md          # how to run on Windows PowerShell
 ```
 Keep `sm_client.py` separate so later milestones can swap the backend.
 

@@ -38,6 +38,11 @@ def test_settings_defaults_and_overrides():
     assert (custom.max_new_tokens, custom.temperature, custom.mock) == (32, 0.1, True)
 
 
+def test_profile_is_only_set_when_requested():
+    assert Settings.from_env({}).aws_profile is None
+    assert Settings.from_env({"AWS_PROFILE": "sm-chat"}).aws_profile == "sm-chat"
+
+
 def test_build_prompt_is_chatml():
     assert build_prompt(HI) == (
         "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n"
