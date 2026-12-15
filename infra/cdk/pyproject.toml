@@ -1,0 +1,20 @@
+[project]
+name = "qwen-endpoint-cdk"
+version = "0.1.0"
+description = "AWS CDK (Python) stack for the Qwen2.5-0.5B SageMaker CPU endpoint"
+readme = "README.md"
+requires-python = ">=3.10"
+# Minimum versions live here; uv.lock records the exact versions that were tested.
+dependencies = [
+    "aws-cdk-lib>=2.279",
+    "constructs>=10.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

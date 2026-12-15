@@ -63,3 +63,7 @@ desktop.ini
 
 # extra folders
 screenshots
+# CDK build output and context (context can hold an account ID)
+cdk.out/
+cdk.context.json
+payload.json
