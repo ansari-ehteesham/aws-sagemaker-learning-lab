@@ -57,6 +57,49 @@ uv run chat_app.py
 All settings are environment variables, listed in [.env.example](.env.example). To use a
 file, copy it to `.env` (git-ignored) and run `uv run --env-file .env chat_app.py`.
 
+## Attaching images
+
+The message box has a **+** button for PNG, JPEG, WebP or GIF files (several at once). The
+picture is base64-encoded into the request, because the endpoint cannot open files on your
+laptop.
+
+| Setup | What happens with an image |
+|---|---|
+| `MOCK_MODE=1` | Accepted. The fake reply says how many images it received, so you can try the whole flow for free. |
+| Default (`API_FORMAT=hf`, Qwen2.5-0.5B) | Refused with an explanation, and nothing is sent to AWS. This model and container are text-only. |
+| `API_FORMAT=openai` | Sent as OpenAI-style chat JSON (`image_url` parts holding a data URI), the layout vLLM containers use. |
+
+### Using it with MedGemma (vLLM on a GPU endpoint)
+
+`medgemma.env.example` holds the settings for the MedGemma endpoint from milestone 2
+(`medgemma2-e4b-v3-endpoint`, `google/medgemma-2-E4B-it`). It contains no secrets.
+
+```powershell
+cd apps\chat
+uv run --env-file medgemma.env.example chat_app.py
+```
+
+For another vision endpoint, copy that file and change `ENDPOINT_NAME` and `MODEL_ID`, or set
+`API_FORMAT=openai` yourself.
+
+- **Image cap.** A vLLM endpoint created with `limit_mm_per_prompt` rejects more images than
+  that (this one: 2, error `At most 2 image(s) may be provided in one prompt`). `MAX_IMAGES=2`
+  keeps the newest images in each request, drops older ones, and says so under the reply.
+- **Resent every turn.** The endpoint remembers nothing, so kept images are re-sent each turn
+  and requests grow. `MAX_IMAGE_MB` (default 3) limits each image; check the current SageMaker
+  payload limit before raising it.
+- **Sampling and request layout (from the MedGemma model card).** `TEMPERATURE=1.0`, `TOP_P=0.95`
+  and `TOP_K=64`. With `IMAGE_FIRST=1` (the default in `openai` format) the image goes **before** the
+  text, as the card advises; in my test this removed almost all "I am an AI, I cannot..." refusals.
+- **Thinking switch.** In `openai` format the page has a **Thinking mode** checkbox (default set by
+  `THINKING=0/1`). It adds `<|think|>` to the system prompt, allows at least 3500 new tokens, and
+  shows only the final answer: the reasoning the model returns inside its reply is cut off. Answers
+  take about 5 times longer. The join between reasoning and answer is found with a pattern
+  (`strip_thinking` in `sm_client.py`); if it is not found, the whole text is shown, never less.
+- **Safety.** `UI_NOTICE` shows a line under the title (education only, not medical advice).
+  Use public or synthetic images only, never real patient data.
+- **A GPU endpoint bills while it exists.** Delete it when you finish testing.
+
 ## Tests
 
 ```powershell
@@ -74,5 +117,8 @@ The tests mock `boto3`, so they need no AWS account.
 
 ## Verification
 
-The default ChatML request has been run against a live endpoint. `USE_CHAT_MESSAGES=1` is
-still untested.
+- The default ChatML request has been run against a live Qwen endpoint (CPU).
+- `API_FORMAT=openai` has been run against a live MedGemma endpoint (16 Dec 2026): text
+  questions, a synthetic image, and the 2-image cap, through the running UI.
+- `USE_CHAT_MESSAGES=1` is still untested.
+- The upload box and history handling were checked against a running Gradio 6.33 app.
