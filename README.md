@@ -20,6 +20,7 @@ My hands-on journey learning Amazon SageMaker on a personal AWS account: deploy 
 - `docs/` : step-by-step guides and specs written as I learn. Start with the [Milestone 1 write-up](docs/milestone1-deploy-qwen-on-sagemaker.md).
 - [`infra/cdk/`](infra/cdk/README.md) : AWS CDK stack that creates and removes the Qwen endpoint with one command each.
 - [`apps/chat/`](apps/chat/README.md) : a small local chat UI that calls my SageMaker endpoint, tested against a live endpoint.
+- [`docs/medgemma-chest-xray-evaluation.md`](docs/medgemma-chest-xray-evaluation.md) : a small, honest test of MedGemma on chest X-rays (what it got right and wrong, and how the settings changed it).
 
 ## What I learned (updated as I go)
 
