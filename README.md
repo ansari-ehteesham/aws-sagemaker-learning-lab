@@ -11,6 +11,7 @@ My hands-on journey learning Amazon SageMaker on a personal AWS account: deploy 
 | 1 | Deploy a pre-trained model (Qwen2.5-0.5B-Instruct on a CPU endpoint) and chat with it from my laptop | Done: [write-up](docs/milestone1-deploy-qwen-on-sagemaker.md) |
 | 1b | Same endpoint as code with AWS CDK (Python) | Done: deployed, tested and destroyed with CDK, [notes](docs/milestone1b-cdk-endpoint.md) |
 | 2 | Deploy a GPU model | Planned |
+| 2b | MedGemma 2 (E4B) GPU endpoint as code with AWS CDK (Python) | In progress: stack written and tested offline, not deployed yet, [README](infra/cdk-medgemma2/README.md) |
 | 3 | Run a training job | Planned |
 | 4 | Fine-tune a small model (LoRA/PEFT) | Planned |
 | 5 | Serve MedGemma on my own endpoint | Planned |
